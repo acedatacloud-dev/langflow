@@ -1,0 +1,21 @@
+name: Hailuo lock proof
+on:
+  push:
+    branches: ["ci/hailuo-lock-20261203"]
+permissions:
+  contents: read
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv lock
+      - run: uv lock --check
+      - run: git diff --stat -- uv.lock
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hailuo-uv-lock
+          path: uv.lock
+          if-no-files-found: error
